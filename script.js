@@ -18263,7 +18263,8 @@ function showNogaMoonCalendar(moonIndex) {
         `);
     }
 
-    const weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    // Days are named after the Eudoric Numerals 1-8. Every moon starts on Ilun.
+    const weekDays = ['Ilun', 'Dara', 'Tryel', 'Quarn', 'Veyh', 'Zerith', 'Sephe', 'Ethol'];
     const weekDaysHTML = weekDays.map(day => `<div class="noga-calendar-weekday">${day}</div>`).join('');
 
     contentArea.innerHTML = `
