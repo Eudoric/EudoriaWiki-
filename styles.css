@@ -12725,6 +12725,10 @@ div .xref-link {
     background: linear-gradient(90deg, transparent, #daa520, transparent);
 }
 
+.noga-day-list {
+    display: none;
+}
+
 /* Legend */
 .noga-calendar-legend {
     display: flex;
@@ -12970,6 +12974,27 @@ div .xref-link {
 
     .day-holiday-name {
         display: none;
+    }
+
+    .noga-day-list {
+        display: block;
+        list-style: none;
+        margin: 1rem 0 0;
+        padding: 0 0.25rem;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        color: var(--text-primary);
+    }
+
+    .noga-day-list li {
+        padding: 0.3rem 0;
+        border-top: 1px solid rgba(139, 161, 78, 0.3);
+    }
+
+    .noga-day-list strong {
+        display: inline-block;
+        min-width: 1.75rem;
+        color: #b8c591;
     }
 
     .noga-calendar-legend {

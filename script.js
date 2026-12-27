@@ -4206,7 +4206,7 @@ The Eudorians show fervent devotion to her, viewing her as their mother and prot
 
 **Eudora's Day:**
 
-Eudora established a holiday, **Eudora's Day**, celebrated every fourth day.
+Eudora established a holiday, **Eudora's Day**, celebrated once every month.
 
 This is a family day of rest, dedicated to focusing on familial bonds, love, and shared laughter, demonstrating that she rules as family rather than demanding worship.
 
@@ -18151,21 +18151,122 @@ function getNogaDate(date) {
     return { year: 3025 + years, moonIndex: Math.floor(dayOfYear / 28), day: (dayOfYear % 28) + 1 };
 }
 
-// Eudora's Day falls one day later each year. The dates in the holiday lists are
-// for Year 3025; past day 28 it rolls into the next moon.
-function moveEudorasDay(holidays, year) {
-    const eudorasDays = [];
-    for (let moon = 0; moon < 13; moon++) {
-        const list = holidays[moon] || [];
+// Holidays, Eudora's Days and birthdays for a given year, by moon. Keep in step
+// with src/utils/events.ts in the Noga Calendar app.
+function getNogaHolidays(year) {
+    const holidays = {
+        0: [ // Eudorasis
+            { day: 1, name: "Bloomday", isNewYear: true },
+            { day: 4, name: "Eudora's Day", isEudoraDay: true },
+            { day: 7, name: "Prince Sammy's Birthday", isBirthday: true },
+            { day: 17, name: "Prince Alex's Birthday", isBirthday: true },
+            { day: 19, name: "Amelia Birthday", isBirthday: true },
+            { day: 25, name: "Chris & Moana Anniversary" }
+        ],
+        1: [ // Primoria
+            { day: 3, name: "Primrose Triplets' Birthday", isBirthday: true },
+            { day: 3, name: "Queen Kalia's Birthday", isBirthday: true },
+            { day: 4, name: "Deshawn's Birthday", isBirthday: true },
+            { day: 7, name: "Penina Birthday", isBirthday: true },
+            { day: 11, name: "Prince Ken's Birthday", isBirthday: true },
+            { day: 15, name: "Lani's Birthday", isBirthday: true },
+            { day: 17, name: "Nature's Day" },
+            { day: 21, name: "Aymor's Day - Day of Love" },
+            { day: 22, name: "Jamal's Birthday", isBirthday: true },
+            { day: 25, name: "Chris Williams's Birthday", isBirthday: true },
+            { day: 27, name: "Eudora's Day", isEudoraDay: true }
+        ],
+        2: [ // Sera
+            { day: 7, name: "Tamah Birthday", isBirthday: true },
+            { day: 10, name: "Passover (begins)", isMultiDay: true },
+            { day: 12, name: "Taniyah Birthday", isBirthday: true },
+            { day: 17, name: "Passover (ends)" },
+            { day: 20, name: "Diana Birthday", isBirthday: true },
+            { day: 23, name: "Eudora's Day", isEudoraDay: true },
+            { day: 25, name: "Mariah, Lulu & Tabitha Birthday", isBirthday: true },
+            { day: 28, name: "Moana's Birthday", isBirthday: true }
+        ],
+        3: [ // Maunox
+            { day: 21, name: "Eudora's Day", isEudoraDay: true }
+        ],
+        4: [ // Naimara
+            { day: 10, name: "Nani Marie Birthday", isBirthday: true },
+            { day: 11, name: "Nubi Independence Day" },
+            { day: 11, name: "Carla's Birthday", isBirthday: true },
+            { day: 13, name: "Jouvert de Naime" },
+            { day: 14, name: "Deonte Birthday", isBirthday: true },
+            { day: 15, name: "Eudora's Day", isEudoraDay: true },
+            { day: 18, name: "Sina & Vinny Birthday", isBirthday: true },
+            { day: 22, name: "Wine & Watah Festival (begins)", isMultiDay: true },
+            { day: 22, name: "Meilani's Birthday", isBirthday: true },
+            { day: 23, name: "Wine & Watah Festival" },
+            { day: 24, name: "Wine & Watah Festival (ends)" }
+        ],
+        5: [ // Afronox
+            { day: 10, name: "Eudora's Day", isEudoraDay: true },
+            { day: 12, name: "Danny's Birthday", isBirthday: true },
+            { day: 20, name: "Rangi's Birthday", isBirthday: true },
+            { day: 23, name: "Eli Birthday", isBirthday: true }
+        ],
+        6: [ // Eudorine
+            { day: 7, name: "Noga's Day" },
+            { day: 18, name: "Eudora's Day", isEudoraDay: true }
+        ],
+        7: [ // Suliamun
+            { day: 9, name: "Eudora's Day", isEudoraDay: true },
+            { day: 26, name: "Wakan Founding Day" }
+        ],
+        8: [ // Naaviemun
+            { day: 3, name: "Barak Festival Fasting (begins)", isMultiDay: true },
+            { day: 3, name: "Violet's Birthday", isBirthday: true },
+            { day: 7, name: "Gabi's Birthday", isBirthday: true },
+            { day: 14, name: "Barak Festival Fasting (ends)" },
+            { day: 14, name: "Eudora's Day", isEudoraDay: true },
+            { day: 15, name: "Talia & Tane Birthday", isBirthday: true },
+            { day: 27, name: "Grazeora - Day of Feast (begins)", isMultiDay: true },
+            { day: 28, name: "Grazeora - Day of Feast (ends)" }
+        ],
+        9: [ // Kanythos
+            { day: 7, name: "Princess Romy's Birthday", isBirthday: true },
+            { day: 15, name: "Eudora's Day", isEudoraDay: true },
+            { day: 17, name: "Melody's Birthday", isBirthday: true },
+            { day: 28, name: "Soulfall" }
+        ],
+        10: [ // Zendariyah
+            { day: 10, name: "Winter's Day" },
+            { day: 12, name: "Eudora's Day", isEudoraDay: true },
+            { day: 15, name: "Winter Break (begins)", isMultiDay: true },
+            { day: 25, name: "Winter Break (ends)" }
+        ],
+        11: [ // Afrialuna
+            { day: 7, name: "Naveen's Birthday", isBirthday: true },
+            { day: 14, name: "Eudora's Day", isEudoraDay: true },
+            { day: 17, name: "Zola's Birthday", isBirthday: true },
+            { day: 20, name: "Winter Break (begins)", isMultiDay: true },
+            { day: 22, name: "Kinlight (begins)", isMultiDay: true },
+            { day: 23, name: "Kinlight" },
+            { day: 23, name: "Chris Vinji Birthday", isBirthday: true },
+            { day: 24, name: "Kinlight (ends)" },
+            { day: 24, name: "Tui Birthday", isBirthday: true }
+        ],
+        12: [ // Yahuahor
+            { day: 10, name: "Winter Break (ends)" },
+            { day: 20, name: "Yaum Al-Tahrir (begins)", isMultiDay: true },
+            { day: 27, name: "Eudora's Day", isEudoraDay: true },
+            { day: 28, name: "Yaum Al-Tahrir (ends)" }
+        ]
+    };
+
+    // Eudora's Day comes once a moon and falls one day later each year. The year
+    // after it reaches the 28th, it starts over on the 4th of that same moon.
+    // The dates above are for Year 3025.
+    Object.values(holidays).forEach(list => {
         list.filter(h => h.isEudoraDay).forEach(h => {
-            const shifted = moon * 28 + (h.day - 1) + (year - 3025);
-            const dayOfYear = ((shifted % 364) + 364) % 364;
-            eudorasDays.push({ moon: Math.floor(dayOfYear / 28), holiday: { ...h, day: (dayOfYear % 28) + 1 } });
+            const steps = (h.day - 4 + (year - 3025)) % 25;
+            h.day = 4 + (steps + 25) % 25;
         });
-        holidays[moon] = list.filter(h => !h.isEudoraDay);
-    }
-    eudorasDays.forEach(e => holidays[e.moon].push(e.holiday));
-    for (let moon = 0; moon < 13; moon++) holidays[moon].sort((a, b) => a.day - b.day);
+        list.sort((a, b) => a.day - b.day);
+    });
     return holidays;
 }
 // --- end Noga dates ---
@@ -18190,70 +18291,7 @@ function showNogaMoonCalendar(moonIndex) {
     const contentArea = document.getElementById('contentArea');
     const moon = calendar.moons[moonIndex];
 
-    // Holidays data
-    const holidays = {
-        0: [ // Eudorasis (March)
-            { day: 1, name: "Bloomday", isNewYear: true },
-            { day: 4, name: "Eudora's Day", isEudoraDay: true }
-        ],
-        1: [ // Primoria (April)
-            { day: 3, name: "Primrose Triplets' Birthday" },
-            { day: 17, name: "Nature's Day" },
-            { day: 21, name: "Aymor's Day - Day of Love" },
-            { day: 27, name: "Eudora's Day", isEudoraDay: true }
-        ],
-        2: [ // Sera (May)
-            { day: 10, name: "Passover (begins)", isMultiDay: true },
-            { day: 17, name: "Passover (ends)" },
-            { day: 23, name: "Eudora's Day", isEudoraDay: true }
-        ],
-        3: [ // Maunox (June)
-            { day: 21, name: "Eudora's Day", isEudoraDay: true }
-        ],
-        4: [ // Naimara (July)
-            { day: 11, name: "Nubi Independence Day" },
-            { day: 13, name: "Jouvert de Naime" },
-            { day: 15, name: "Eudora's Day", isEudoraDay: true },
-            { day: 22, name: "Wine & Watah Festival (begins)", isMultiDay: true },
-            { day: 24, name: "Wine & Watah Festival (ends)" }
-        ],
-        5: [ // Afronox (August)
-            { day: 10, name: "Eudora's Day", isEudoraDay: true }
-        ],
-        6: [ // Eudorine (September)
-            { day: 7, name: "Noga's Day" },
-            { day: 18, name: "Eudora's Day", isEudoraDay: true }
-        ],
-        7: [ // Suliamun (October)
-            { day: 9, name: "Eudora's Day", isEudoraDay: true },
-            { day: 26, name: "Wakan Founding Day" }
-        ],
-        8: [ // Naaviemun (November)
-            { day: 3, name: "Barak Festival Fasting (begins)", isMultiDay: true },
-            { day: 14, name: "Barak Festival Fasting (ends)" },
-            { day: 14, name: "Eudora's Day", isEudoraDay: true },
-            { day: 27, name: "Grazeora - Day of Feast (begins)", isMultiDay: true },
-            { day: 28, name: "Grazeora - Day of Feast (ends)" }
-        ],
-        9: [ // Kanythos (December)
-            { day: 15, name: "Eudora's Day", isEudoraDay: true },
-            { day: 28, name: "Soulfall" }
-        ],
-        10: [ // Zendariyah (January)
-            { day: 10, name: "Winter's Day" },
-            { day: 12, name: "Eudora's Day", isEudoraDay: true }
-        ],
-        11: [ // Afrialuna (Feb 1-19)
-            { day: 14, name: "Eudora's Day", isEudoraDay: true }
-        ],
-        12: [ // Yahuahor (Feb 20-28)
-            { day: 20, name: "Yaum Al-Tahrir (begins)", isMultiDay: true },
-            { day: 27, name: "Eudora's Day", isEudoraDay: true },
-            { day: 28, name: "Yaum Al-Tahrir (ends)" }
-        ]
-    };
-
-    moveEudorasDay(holidays, getNogaDate(new Date()).year);
+    const holidays = getNogaHolidays(getNogaDate(new Date()).year);
     const currentHolidays = holidays[moonIndex] || [];
 
     // Generate 28-day calendar grid
@@ -18264,7 +18302,8 @@ function showNogaMoonCalendar(moonIndex) {
         const isEudoraDay = dayHolidays.some(h => h.isEudoraDay);
 
         const holidayNames = dayHolidays.map(h => h.name).join(', ');
-        const holidayIcon = isEudoraDay ? '🍂' : (hasHoliday ? '🎉' : '');
+        const isBirthday = hasHoliday && dayHolidays.every(h => h.isBirthday);
+        const holidayIcon = isEudoraDay ? '🍂' : isBirthday ? '🎂' : (hasHoliday ? '🎉' : '');
 
         calendarDays.push(`
             <div class="noga-calendar-day ${hasHoliday ? 'has-holiday' : ''} ${isEudoraDay ? 'eudora-day' : ''}"
@@ -18322,6 +18361,10 @@ function showNogaMoonCalendar(moonIndex) {
                 <div class="noga-calendar-grid">
                     ${calendarDays.join('')}
                 </div>
+                <!-- Phones only: day boxes there are too small for names -->
+                <ul class="noga-day-list">
+                    ${currentHolidays.map(h => `<li><strong>${h.day}</strong> ${h.name}</li>`).join('')}
+                </ul>
             </div>
 
             <!-- Legend -->
@@ -18333,6 +18376,10 @@ function showNogaMoonCalendar(moonIndex) {
                 <div class="legend-item">
                     <span class="legend-icon">🍂</span>
                     <span class="legend-text">Eudora's Day</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon">🎂</span>
+                    <span class="legend-text">Birthday</span>
                 </div>
             </div>
 
@@ -29358,82 +29405,23 @@ function showChangeLog() {
 function updateCurrentMoonWidget() {
     const moons = eudoriaData.nogaCalendar.moons;
 
-    // Holiday data for each moon
-    const holidays = {
-        0: [ // Eudorasis (March)
-            { day: 1, name: "Bloomday", isNewYear: true },
-            { day: 4, name: "Eudora's Day", isEudoraDay: true }
-        ],
-        1: [ // Primoria (April)
-            { day: 3, name: "Primrose Triplets' Birthday" },
-            { day: 17, name: "Nature's Day" },
-            { day: 21, name: "Aymor's Day - Day of Love" },
-            { day: 27, name: "Eudora's Day", isEudoraDay: true }
-        ],
-        2: [ // Sera (May)
-            { day: 10, name: "Passover (begins)", isMultiDay: true },
-            { day: 17, name: "Passover (ends)" },
-            { day: 23, name: "Eudora's Day", isEudoraDay: true }
-        ],
-        3: [ // Maunox (June)
-            { day: 21, name: "Eudora's Day", isEudoraDay: true }
-        ],
-        4: [ // Naimara (July)
-            { day: 11, name: "Nubi Independence Day" },
-            { day: 13, name: "Jouvert de Naime" },
-            { day: 15, name: "Eudora's Day", isEudoraDay: true },
-            { day: 22, name: "Wine & Watah Festival (begins)", isMultiDay: true },
-            { day: 24, name: "Wine & Watah Festival (ends)" }
-        ],
-        5: [ // Afronox (August)
-            { day: 10, name: "Eudora's Day", isEudoraDay: true }
-        ],
-        6: [ // Eudorine (September)
-            { day: 7, name: "Noga's Day" },
-            { day: 18, name: "Eudora's Day", isEudoraDay: true }
-        ],
-        7: [ // Suliamun (October)
-            { day: 9, name: "Eudora's Day", isEudoraDay: true },
-            { day: 26, name: "Wakan Founding Day" }
-        ],
-        8: [ // Naaviemun (November)
-            { day: 3, name: "Barak Festival Fasting (begins)", isMultiDay: true },
-            { day: 14, name: "Barak Festival Fasting (ends)" },
-            { day: 14, name: "Eudora's Day", isEudoraDay: true },
-            { day: 27, name: "Grazeora - Day of Feast (begins)", isMultiDay: true },
-            { day: 28, name: "Grazeora - Day of Feast (ends)" }
-        ],
-        9: [ // Kanythos (December)
-            { day: 15, name: "Eudora's Day", isEudoraDay: true },
-            { day: 28, name: "Soulfall" }
-        ],
-        10: [ // Zendariyah (January)
-            { day: 10, name: "Winter's Day" },
-            { day: 12, name: "Eudora's Day", isEudoraDay: true }
-        ],
-        11: [ // Afrialuna (Feb 1-19)
-            { day: 14, name: "Eudora's Day", isEudoraDay: true }
-        ],
-        12: [ // Yahuahor (Feb 20-28)
-            { day: 20, name: "Yaum Al-Tahrir (begins)", isMultiDay: true },
-            { day: 27, name: "Eudora's Day", isEudoraDay: true },
-            { day: 28, name: "Yaum Al-Tahrir (ends)" }
-        ]
-    };
-
     // Today's Noga date
     const { year, moonIndex, day } = getNogaDate(new Date());
-    moveEudorasDay(holidays, year);
+    const holidays = getNogaHolidays(year);
 
     const currentMoon = moons[moonIndex];
     const currentHolidays = holidays[moonIndex] || [];
 
     // Find upcoming holidays and check if today is a holiday
     const upcomingHolidays = currentHolidays
-        .filter(h => h.day >= day)
+        .filter(h => h.day > day)
         .slice(0, 2);
 
-    const todayHoliday = currentHolidays.find(h => h.day === day);
+    const todayHolidays = currentHolidays.filter(h => h.day === day);
+    const todayHoliday = todayHolidays.length > 0 && {
+        name: todayHolidays.map(h => h.name).join(', '),
+        isEudoraDay: todayHolidays.some(h => h.isEudoraDay)
+    };
 
     // Update widget
     const iconElement = document.getElementById('moonWidgetIcon');
