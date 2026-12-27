@@ -18151,62 +18151,38 @@ function getNogaDate(date) {
     return { year: 3025 + years, moonIndex: Math.floor(dayOfYear / 28), day: (dayOfYear % 28) + 1 };
 }
 
-// Holidays, Eudora's Days and birthdays for a given year, by moon. Keep in step
-// with src/utils/events.ts in the Noga Calendar app.
+// Holidays and Eudora's Days for a given year, by moon. Keep in step with
+// src/utils/events.ts in the Noga Calendar app, which also lists birthdays.
 function getNogaHolidays(year) {
     const holidays = {
         0: [ // Eudorasis
             { day: 1, name: "Bloomday", isNewYear: true },
             { day: 4, name: "Eudora's Day", isEudoraDay: true },
-            { day: 7, name: "Prince Sammy's Birthday", isBirthday: true },
-            { day: 17, name: "Prince Alex's Birthday", isBirthday: true },
-            { day: 19, name: "Amelia Birthday", isBirthday: true },
             { day: 25, name: "Chris & Moana Anniversary" }
         ],
         1: [ // Primoria
-            { day: 3, name: "Primrose Triplets' Birthday", isBirthday: true },
-            { day: 3, name: "Queen Kalia's Birthday", isBirthday: true },
-            { day: 4, name: "Deshawn's Birthday", isBirthday: true },
-            { day: 7, name: "Penina Birthday", isBirthday: true },
-            { day: 11, name: "Prince Ken's Birthday", isBirthday: true },
-            { day: 15, name: "Lani's Birthday", isBirthday: true },
             { day: 17, name: "Nature's Day" },
             { day: 21, name: "Aymor's Day - Day of Love" },
-            { day: 22, name: "Jamal's Birthday", isBirthday: true },
-            { day: 25, name: "Chris Williams's Birthday", isBirthday: true },
             { day: 27, name: "Eudora's Day", isEudoraDay: true }
         ],
         2: [ // Sera
-            { day: 7, name: "Tamah Birthday", isBirthday: true },
             { day: 10, name: "Passover (begins)", isMultiDay: true },
-            { day: 12, name: "Taniyah Birthday", isBirthday: true },
             { day: 17, name: "Passover (ends)" },
-            { day: 20, name: "Diana Birthday", isBirthday: true },
-            { day: 23, name: "Eudora's Day", isEudoraDay: true },
-            { day: 25, name: "Mariah, Lulu & Tabitha Birthday", isBirthday: true },
-            { day: 28, name: "Moana's Birthday", isBirthday: true }
+            { day: 23, name: "Eudora's Day", isEudoraDay: true }
         ],
         3: [ // Maunox
             { day: 21, name: "Eudora's Day", isEudoraDay: true }
         ],
         4: [ // Naimara
-            { day: 10, name: "Nani Marie Birthday", isBirthday: true },
             { day: 11, name: "Nubi Independence Day" },
-            { day: 11, name: "Carla's Birthday", isBirthday: true },
             { day: 13, name: "Jouvert de Naime" },
-            { day: 14, name: "Deonte Birthday", isBirthday: true },
             { day: 15, name: "Eudora's Day", isEudoraDay: true },
-            { day: 18, name: "Sina & Vinny Birthday", isBirthday: true },
             { day: 22, name: "Wine & Watah Festival (begins)", isMultiDay: true },
-            { day: 22, name: "Meilani's Birthday", isBirthday: true },
             { day: 23, name: "Wine & Watah Festival" },
             { day: 24, name: "Wine & Watah Festival (ends)" }
         ],
         5: [ // Afronox
-            { day: 10, name: "Eudora's Day", isEudoraDay: true },
-            { day: 12, name: "Danny's Birthday", isBirthday: true },
-            { day: 20, name: "Rangi's Birthday", isBirthday: true },
-            { day: 23, name: "Eli Birthday", isBirthday: true }
+            { day: 10, name: "Eudora's Day", isEudoraDay: true }
         ],
         6: [ // Eudorine
             { day: 7, name: "Noga's Day" },
@@ -18218,18 +18194,13 @@ function getNogaHolidays(year) {
         ],
         8: [ // Naaviemun
             { day: 3, name: "Barak Festival Fasting (begins)", isMultiDay: true },
-            { day: 3, name: "Violet's Birthday", isBirthday: true },
-            { day: 7, name: "Gabi's Birthday", isBirthday: true },
             { day: 14, name: "Barak Festival Fasting (ends)" },
             { day: 14, name: "Eudora's Day", isEudoraDay: true },
-            { day: 15, name: "Talia & Tane Birthday", isBirthday: true },
             { day: 27, name: "Grazeora - Day of Feast (begins)", isMultiDay: true },
             { day: 28, name: "Grazeora - Day of Feast (ends)" }
         ],
         9: [ // Kanythos
-            { day: 7, name: "Princess Romy's Birthday", isBirthday: true },
             { day: 15, name: "Eudora's Day", isEudoraDay: true },
-            { day: 17, name: "Melody's Birthday", isBirthday: true },
             { day: 28, name: "Soulfall" }
         ],
         10: [ // Zendariyah
@@ -18239,15 +18210,11 @@ function getNogaHolidays(year) {
             { day: 25, name: "Winter Break (ends)" }
         ],
         11: [ // Afrialuna
-            { day: 7, name: "Naveen's Birthday", isBirthday: true },
             { day: 14, name: "Eudora's Day", isEudoraDay: true },
-            { day: 17, name: "Zola's Birthday", isBirthday: true },
             { day: 20, name: "Kinlight Break (begins)", isMultiDay: true },
             { day: 22, name: "Kinlight (begins)", isMultiDay: true },
             { day: 23, name: "Kinlight" },
-            { day: 23, name: "Chris Vinji Birthday", isBirthday: true },
-            { day: 24, name: "Kinlight (ends)" },
-            { day: 24, name: "Tui Birthday", isBirthday: true }
+            { day: 24, name: "Kinlight (ends)" }
         ],
         12: [ // Yahuahor
             { day: 10, name: "Kinlight Break (ends)" },
@@ -18302,8 +18269,7 @@ function showNogaMoonCalendar(moonIndex) {
         const isEudoraDay = dayHolidays.some(h => h.isEudoraDay);
 
         const holidayNames = dayHolidays.map(h => h.name).join(', ');
-        const isBirthday = hasHoliday && dayHolidays.every(h => h.isBirthday);
-        const holidayIcon = isEudoraDay ? '🍂' : isBirthday ? '🎂' : (hasHoliday ? '🎉' : '');
+        const holidayIcon = isEudoraDay ? '🍂' : (hasHoliday ? '🎉' : '');
 
         calendarDays.push(`
             <div class="noga-calendar-day ${hasHoliday ? 'has-holiday' : ''} ${isEudoraDay ? 'eudora-day' : ''}"
@@ -18376,10 +18342,6 @@ function showNogaMoonCalendar(moonIndex) {
                 <div class="legend-item">
                     <span class="legend-icon">🍂</span>
                     <span class="legend-text">Eudora's Day</span>
-                </div>
-                <div class="legend-item">
-                    <span class="legend-icon">🎂</span>
-                    <span class="legend-text">Birthday</span>
                 </div>
             </div>
 
