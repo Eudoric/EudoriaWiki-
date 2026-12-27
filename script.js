@@ -18242,7 +18242,7 @@ function getNogaHolidays(year) {
             { day: 7, name: "Naveen's Birthday", isBirthday: true },
             { day: 14, name: "Eudora's Day", isEudoraDay: true },
             { day: 17, name: "Zola's Birthday", isBirthday: true },
-            { day: 20, name: "Winter Break (begins)", isMultiDay: true },
+            { day: 20, name: "Kinlight Break (begins)", isMultiDay: true },
             { day: 22, name: "Kinlight (begins)", isMultiDay: true },
             { day: 23, name: "Kinlight" },
             { day: 23, name: "Chris Vinji Birthday", isBirthday: true },
@@ -18250,7 +18250,7 @@ function getNogaHolidays(year) {
             { day: 24, name: "Tui Birthday", isBirthday: true }
         ],
         12: [ // Yahuahor
-            { day: 10, name: "Winter Break (ends)" },
+            { day: 10, name: "Kinlight Break (ends)" },
             { day: 20, name: "Yaum Al-Tahrir (begins)", isMultiDay: true },
             { day: 27, name: "Eudora's Day", isEudoraDay: true },
             { day: 28, name: "Yaum Al-Tahrir (ends)" }
