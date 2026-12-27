@@ -18139,33 +18139,43 @@ function renderEudoraProfile() {
     `;
 }
 
+// --- Noga dates (same rules as the Noga Calendar app, Eudoric/apps.eudoria) ---
+// Anchor: January 4, 2026 is Zendariyah 9, Year 3025.
+function getNogaDate(date) {
+    const daysFromAnchor = Math.round(
+        (Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(2026, 0, 4)) / 86400000
+    );
+    const days = 288 + daysFromAnchor; // Zendariyah 9 is day 289 of the year
+    const years = Math.floor(days / 364);
+    const dayOfYear = days - years * 364;
+    return { year: 3025 + years, moonIndex: Math.floor(dayOfYear / 28), day: (dayOfYear % 28) + 1 };
+}
+
+// Eudora's Day falls one day later each year. The dates in the holiday lists are
+// for Year 3025; past day 28 it rolls into the next moon.
+function moveEudorasDay(holidays, year) {
+    const eudorasDays = [];
+    for (let moon = 0; moon < 13; moon++) {
+        const list = holidays[moon] || [];
+        list.filter(h => h.isEudoraDay).forEach(h => {
+            const shifted = moon * 28 + (h.day - 1) + (year - 3025);
+            const dayOfYear = ((shifted % 364) + 364) % 364;
+            eudorasDays.push({ moon: Math.floor(dayOfYear / 28), holiday: { ...h, day: (dayOfYear % 28) + 1 } });
+        });
+        holidays[moon] = list.filter(h => !h.isEudoraDay);
+    }
+    eudorasDays.forEach(e => holidays[e.moon].push(e.holiday));
+    for (let moon = 0; moon < 13; moon++) holidays[moon].sort((a, b) => a.day - b.day);
+    return holidays;
+}
+// --- end Noga dates ---
+
 // Render Noga Calendar
 // State for Noga Calendar
 let currentNogaMoonIndex = null;
 
 function renderNogaCalendar() {
-    // Get current real-world date to determine default moon
-    const now = new Date();
-    const month = now.getMonth();
-    const day = now.getDate();
-
-    // Map real-world months to Eudorian moons
-    let defaultMoonIndex;
-    switch(month) {
-        case 2: defaultMoonIndex = 0; break; // March - Eudorasis
-        case 3: defaultMoonIndex = 1; break; // April - Primoria
-        case 4: defaultMoonIndex = 2; break; // May - Sera
-        case 5: defaultMoonIndex = 3; break; // June - Maunox
-        case 6: defaultMoonIndex = 4; break; // July - Naimara
-        case 7: defaultMoonIndex = 5; break; // August - Afronox
-        case 8: defaultMoonIndex = 6; break; // September - Eudorine
-        case 9: defaultMoonIndex = 7; break; // October - Suliamun
-        case 10: defaultMoonIndex = 8; break; // November - Naaviemun
-        case 11: defaultMoonIndex = 9; break; // December - Kanythos
-        case 0: defaultMoonIndex = 10; break; // January - Zendariyah
-        case 1: defaultMoonIndex = day <= 19 ? 11 : 12; break; // February
-        default: defaultMoonIndex = 0;
-    }
+    const defaultMoonIndex = getNogaDate(new Date()).moonIndex;
 
     // Initialize current moon index if not set
     if (currentNogaMoonIndex === null) {
@@ -18220,7 +18230,8 @@ function showNogaMoonCalendar(moonIndex) {
         ],
         8: [ // Naaviemun (November)
             { day: 3, name: "Barak Festival Fasting (begins)", isMultiDay: true },
-            { day: 14, name: "Barak Festival Fasting (ends) / Eudora's Day", isEudoraDay: true },
+            { day: 14, name: "Barak Festival Fasting (ends)" },
+            { day: 14, name: "Eudora's Day", isEudoraDay: true },
             { day: 27, name: "Grazeora - Day of Feast (begins)", isMultiDay: true },
             { day: 28, name: "Grazeora - Day of Feast (ends)" }
         ],
@@ -18236,11 +18247,13 @@ function showNogaMoonCalendar(moonIndex) {
             { day: 14, name: "Eudora's Day", isEudoraDay: true }
         ],
         12: [ // Yahuahor (Feb 20-28)
-            { day: 20, name: "Yaum Al-Tahrir (begins)", isAllMonth: true },
-            { day: 27, name: "Eudora's Day", isEudoraDay: true }
+            { day: 20, name: "Yaum Al-Tahrir (begins)", isMultiDay: true },
+            { day: 27, name: "Eudora's Day", isEudoraDay: true },
+            { day: 28, name: "Yaum Al-Tahrir (ends)" }
         ]
     };
 
+    moveEudorasDay(holidays, getNogaDate(new Date()).year);
     const currentHolidays = holidays[moonIndex] || [];
 
     // Generate 28-day calendar grid
@@ -29385,7 +29398,8 @@ function updateCurrentMoonWidget() {
         ],
         8: [ // Naaviemun (November)
             { day: 3, name: "Barak Festival Fasting (begins)", isMultiDay: true },
-            { day: 14, name: "Barak Festival Fasting (ends) / Eudora's Day", isEudoraDay: true },
+            { day: 14, name: "Barak Festival Fasting (ends)" },
+            { day: 14, name: "Eudora's Day", isEudoraDay: true },
             { day: 27, name: "Grazeora - Day of Feast (begins)", isMultiDay: true },
             { day: 28, name: "Grazeora - Day of Feast (ends)" }
         ],
@@ -29401,34 +29415,15 @@ function updateCurrentMoonWidget() {
             { day: 14, name: "Eudora's Day", isEudoraDay: true }
         ],
         12: [ // Yahuahor (Feb 20-28)
-            { day: 20, name: "Yaum Al-Tahrir (begins)", isAllMonth: true },
-            { day: 27, name: "Eudora's Day", isEudoraDay: true }
+            { day: 20, name: "Yaum Al-Tahrir (begins)", isMultiDay: true },
+            { day: 27, name: "Eudora's Day", isEudoraDay: true },
+            { day: 28, name: "Yaum Al-Tahrir (ends)" }
         ]
     };
 
-    // Get current date
-    const now = new Date();
-    const month = now.getMonth(); // 0-11 (January = 0, December = 11)
-    const day = now.getDate(); // 1-31
-
-    // Map real-world months to Eudorian moons
-    let moonIndex;
-
-    switch(month) {
-        case 2: moonIndex = 0; break; // March - Eudorasis
-        case 3: moonIndex = 1; break; // April - Primoria
-        case 4: moonIndex = 2; break; // May - Sera
-        case 5: moonIndex = 3; break; // June - Maunox
-        case 6: moonIndex = 4; break; // July - Naimara
-        case 7: moonIndex = 5; break; // August - Afronox
-        case 8: moonIndex = 6; break; // September - Eudorine
-        case 9: moonIndex = 7; break; // October - Suliamun
-        case 10: moonIndex = 8; break; // November - Naaviemun
-        case 11: moonIndex = 9; break; // December - Kanythos
-        case 0: moonIndex = 10; break; // January - Zendariyah
-        case 1: moonIndex = day <= 19 ? 11 : 12; break; // February
-        default: moonIndex = 0;
-    }
+    // Today's Noga date
+    const { year, moonIndex, day } = getNogaDate(new Date());
+    moveEudorasDay(holidays, year);
 
     const currentMoon = moons[moonIndex];
     const currentHolidays = holidays[moonIndex] || [];
@@ -29440,9 +29435,6 @@ function updateCurrentMoonWidget() {
 
     const todayHoliday = currentHolidays.find(h => h.day === day);
 
-    // Calculate Eudorian day (offset by 5 days from real-world date)
-    const eudorianDay = day + 5;
-
     // Update widget
     const iconElement = document.getElementById('moonWidgetIcon');
     const nameElement = document.getElementById('moonWidgetName');
@@ -29453,7 +29445,7 @@ function updateCurrentMoonWidget() {
     if (iconElement && nameElement && dateElement && zodiacElement && holidaysElement && currentMoon) {
         iconElement.textContent = currentMoon.icon;
         nameElement.textContent = currentMoon.name;
-        dateElement.textContent = eudorianDay + getDaySuffix(eudorianDay);
+        dateElement.textContent = day + getDaySuffix(day);
 
         // Display zodiac
         zodiacElement.innerHTML = `
