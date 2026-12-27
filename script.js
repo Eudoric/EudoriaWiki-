@@ -18236,6 +18236,12 @@ function getNogaHolidays(year) {
     });
     return holidays;
 }
+// Today is Norvayn's day for everyone. Norvayn, Eudoria's standard time, is fixed at
+// UTC+3, and a new day begins at sunrise (06:00).
+function getNogaToday(now = new Date()) {
+    const d = new Date(now.getTime() + (3 - 6) * 3600000);
+    return getNogaDate(new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 12));
+}
 // --- end Noga dates ---
 
 // Render Noga Calendar
@@ -18243,7 +18249,7 @@ function getNogaHolidays(year) {
 let currentNogaMoonIndex = null;
 
 function renderNogaCalendar() {
-    const defaultMoonIndex = getNogaDate(new Date()).moonIndex;
+    const defaultMoonIndex = getNogaToday().moonIndex;
 
     // Initialize current moon index if not set
     if (currentNogaMoonIndex === null) {
@@ -18258,7 +18264,7 @@ function showNogaMoonCalendar(moonIndex) {
     const contentArea = document.getElementById('contentArea');
     const moon = calendar.moons[moonIndex];
 
-    const holidays = getNogaHolidays(getNogaDate(new Date()).year);
+    const holidays = getNogaHolidays(getNogaToday().year);
     const currentHolidays = holidays[moonIndex] || [];
 
     // Generate 28-day calendar grid
@@ -29368,7 +29374,7 @@ function updateCurrentMoonWidget() {
     const moons = eudoriaData.nogaCalendar.moons;
 
     // Today's Noga date
-    const { year, moonIndex, day } = getNogaDate(new Date());
+    const { year, moonIndex, day } = getNogaToday();
     const holidays = getNogaHolidays(year);
 
     const currentMoon = moons[moonIndex];
