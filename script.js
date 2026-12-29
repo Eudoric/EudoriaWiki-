@@ -18151,6 +18151,13 @@ function getNogaDate(date) {
     return { year: 2021 + years, moonIndex: Math.floor(dayOfYear / 28), day: (dayOfYear % 28) + 1 };
 }
 
+// Weekday (0-7, Ilun to Ethol) that a moon starts on. Weeks run on from moon to
+// moon, so moons take turns starting on Ilun and Veyh. Eudorasis 1, Year 2022 is an Ilun.
+function getNogaFirstWeekday(year, moonIndex) {
+    const days = (year - 2022) * 364 + moonIndex * 28;
+    return ((days % 8) + 8) % 8;
+}
+
 // Holidays and Eudora's Days for a given year, by moon. Keep in step with
 // src/utils/events.ts in the Noga Calendar app, which also lists birthdays.
 function getNogaHolidays(year) {
@@ -18264,8 +18271,10 @@ function showNogaMoonCalendar(moonIndex) {
     const contentArea = document.getElementById('contentArea');
     const moon = calendar.moons[moonIndex];
 
-    const holidays = getNogaHolidays(getNogaToday().year);
+    const year = getNogaToday().year;
+    const holidays = getNogaHolidays(year);
     const currentHolidays = holidays[moonIndex] || [];
+    const firstWeekday = getNogaFirstWeekday(year, moonIndex);
 
     // Generate 28-day calendar grid
     const calendarDays = [];
@@ -18279,6 +18288,7 @@ function showNogaMoonCalendar(moonIndex) {
 
         calendarDays.push(`
             <div class="noga-calendar-day ${hasHoliday ? 'has-holiday' : ''} ${isEudoraDay ? 'eudora-day' : ''}"
+                 ${day === 1 ? `style="grid-column-start: ${firstWeekday + 1}"` : ''}
                  title="${hasHoliday ? holidayNames : ''}">
                 <div class="day-number">${day}</div>
                 ${holidayIcon ? `<div class="day-holiday-icon">${holidayIcon}</div>` : ''}
@@ -18287,7 +18297,7 @@ function showNogaMoonCalendar(moonIndex) {
         `);
     }
 
-    // Days are named after the Eudoric Numerals 1-8. Every moon starts on Ilun.
+    // Days are named after the Eudoric Numerals 1-8.
     const weekDays = ['Ilun', 'Dara', 'Tryel', 'Quarn', 'Veyh', 'Zerith', 'Sephe', 'Ethol'];
     const weekDaysHTML = weekDays.map(day => `<div class="noga-calendar-weekday">${day}</div>`).join('');
 

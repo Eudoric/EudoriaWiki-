@@ -1,5 +1,5 @@
 // Eudoria Wiki Service Worker
-const CACHE_NAME = 'eudoria-wiki-v8';
+const CACHE_NAME = 'eudoria-wiki-v9';
 const urlsToCache = [
   '/EudoriaWiki-/',
   '/EudoriaWiki-/index.html',
