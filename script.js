@@ -18140,7 +18140,7 @@ function renderEudoraProfile() {
 }
 
 // --- Noga dates (same rules as the Noga Calendar app, Eudoric/apps.eudoria) ---
-// Anchor: January 4, 2026 is Zendariyah 9, Year 3025.
+// Anchor: January 4, 2026 is Zendariyah 9, Year 2021.
 function getNogaDate(date) {
     const daysFromAnchor = Math.round(
         (Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(2026, 0, 4)) / 86400000
@@ -18148,7 +18148,7 @@ function getNogaDate(date) {
     const days = 288 + daysFromAnchor; // Zendariyah 9 is day 289 of the year
     const years = Math.floor(days / 364);
     const dayOfYear = days - years * 364;
-    return { year: 3025 + years, moonIndex: Math.floor(dayOfYear / 28), day: (dayOfYear % 28) + 1 };
+    return { year: 2021 + years, moonIndex: Math.floor(dayOfYear / 28), day: (dayOfYear % 28) + 1 };
 }
 
 // Holidays and Eudora's Days for a given year, by moon. Keep in step with
@@ -18226,10 +18226,10 @@ function getNogaHolidays(year) {
 
     // Eudora's Day comes once a moon and falls one day later each year. The year
     // after it reaches the 28th, it starts over on the 4th of that same moon.
-    // The dates above are for Year 3025.
+    // The dates above are for Year 2021.
     Object.values(holidays).forEach(list => {
         list.filter(h => h.isEudoraDay).forEach(h => {
-            const steps = (h.day - 4 + (year - 3025)) % 25;
+            const steps = (h.day - 4 + (year - 2021)) % 25;
             h.day = 4 + (steps + 25) % 25;
         });
         list.sort((a, b) => a.day - b.day);
